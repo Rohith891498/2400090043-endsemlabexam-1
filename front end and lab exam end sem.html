@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Gallery</title>
+    
+    <style>
+        body { font-family: sans-serif; margin: 0; padding: 0; background-color: #f0f0f0; }
+        .image-grid {
+            display: grid;
+            gap: 10px;
+            padding: 20px;
+            /* Mobile (default) setting: 2 columns */
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+        .gallery-image {
+            width: 100%;
+            height: 150px; /* Fixed height for uniform look */
+            object-fit: cover;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .gallery-image:hover { transform: scale(1.03); }
+        
+        /* Modal Styles */
+        .modal {
+            display: none; position: fixed; z-index: 100; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.9);
+            padding-top: 50px; /* Space for closing on mobile */
+        }
+        .modal-content {
+            margin: auto; display: block; width: 90%; max-width: 800px;
+        }
+        .close {
+            position: absolute; top: 15px; right: 35px; color: #fff; font-size: 40px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .close:hover { color: #bbb; }
+
+        /* Desktop Responsiveness */
+        @media (min-width: 768px) {
+            .image-grid {
+                /* Desktop setting: 4 columns */
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="image-grid">
+        <img src="https://via.placeholder.com/600x400?text=Project+1" alt="Project 1: Mobile App Design" class="gallery-image" onclick="openModal(this)">
+        <img src="https://via.placeholder.com/600x400?text=Project+2" alt="Project 2: Data Visualization" class="gallery-image" onclick="openModal(this)">
+        <img src="https://via.placeholder.com/600x400?text=Project+3" alt="Project 3: Robotics Prototype" class="gallery-image" onclick="openModal(this)">
+        <img src="https://via.placeholder.com/600x400?text=Project+4" alt="Project 4: Web Portfolio" class="gallery-image" onclick="openModal(this)">
+        <img src="https://via.placeholder.com/600x400?text=Project+5" alt="Project 5: Game Development" class="gallery-image" onclick="openModal(this)">
+    </div>
+
+    <div id="myModal" class="modal" onclick="closeModal(event)">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+        <div id="caption"></div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('myModal');
+        const modalImg = document.getElementById('img01');
+        const captionText = document.getElementById('caption');
+
+        // Opens the modal with the clicked image's source and alt text
+        function openModal(imgElement) {
+            modal.style.display = 'block';
+            modalImg.src = imgElement.src;
+            captionText.innerHTML = imgElement.alt;
+        }
+
+        // Closes the modal
+        function closeModal(event) {
+            // Only close if the click is on the background or the close button
+            if (event.target === modal || event.target.className === 'close') {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
